@@ -300,15 +300,14 @@
     if (resCopy) {
       resCopy.addEventListener('click', function () {
         copyText(buildDiagText());
-        window.open(KAKAO, '_blank');
         flashNote(document.getElementById('copyNote'), '진단 결과를 복사했어요. 카카오톡 대화방에 붙여넣어 주세요.');
       });
     }
-    var resKakao = document.getElementById('resKakao');
-    if (resKakao) {
-      resKakao.addEventListener('click', function () {
+    var resCopyOnly = document.getElementById('resCopyOnly');
+    if (resCopyOnly) {
+      resCopyOnly.addEventListener('click', function () {
         copyText(buildDiagText());
-        flashNote(document.getElementById('copyNote'), '진단 결과를 복사했어요. 대화방에 붙여넣어 주세요.');
+        flashNote(document.getElementById('copyNote'), '진단 결과를 복사했어요. 원하는 곳에 붙여넣으세요.');
       });
     }
   }
@@ -438,7 +437,6 @@
   if (qoCopy) {
     qoCopy.addEventListener('click', function () {
       copyText(buildQuoteText());
-      window.open(KAKAO, '_blank');
       flashNote(document.getElementById('copyNote2'), '구성을 복사했어요. 카카오톡 대화방에 붙여넣어 주세요.');
     });
   }
