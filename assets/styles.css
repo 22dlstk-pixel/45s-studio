@@ -355,7 +355,7 @@ h3{font-size:clamp(17px,2.4vw,19px);font-weight:700;letter-spacing:-.025em;line-
   display:flex;flex-direction:column;gap:0;
 }
 .plan header{margin-bottom:14px}
-.plan-step{font-size:12px;font-weight:800;letter-spacing:.06em;color:#d9d6d1}
+.plan-step{font-size:12px;font-weight:800;letter-spacing:.06em;color:#d9d6d1;margin:0;line-height:1.5}
 .plan-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
 .plan-price{display:flex;align-items:baseline;gap:6px;margin-bottom:6px}
 .plan-price b{font-size:clamp(28px,6vw,34px);font-weight:800;letter-spacing:-.045em;line-height:1}
