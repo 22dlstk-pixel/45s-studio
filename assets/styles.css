@@ -555,9 +555,9 @@ h3{font-size:clamp(17px,2.4vw,19px);font-weight:700;letter-spacing:-.025em;line-
 @media (min-width:900px){.sticky-cta{display:none}}
 
 /* ---------------- reveal ---------------- */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.reveal.is-in{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .reveal.is-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none;transition:none}
+  .js .reveal{opacity:1;transform:none;transition:none}
 }
 @media (max-width:899px){.hide-sm{display:none!important}}

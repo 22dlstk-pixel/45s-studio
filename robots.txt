@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://22dlstk-pixel.github.io/45s-studio/sitemap.xml
