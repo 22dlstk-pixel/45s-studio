@@ -342,8 +342,8 @@ h3{font-size:clamp(17px,2.4vw,19px);font-weight:700;letter-spacing:-.025em;line-
 .trust-band h3{font-size:clamp(17px,2.8vw,22px);letter-spacing:-.03em}
 .trust-band p{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.7}
 @media (min-width:760px){
-  .flow{grid-template-columns:repeat(4,1fr);border-top:0}
-  .flow li{border-bottom:0;border-top:1px solid var(--line);padding:22px 20px 0 0}
+  .flow{grid-template-columns:repeat(5,1fr);border-top:0}
+  .flow li{border-bottom:0;border-top:1px solid var(--line);padding:22px 16px 0 0}
   .trust-band{grid-template-columns:1fr auto;padding:34px 34px}
 }
 
@@ -561,3 +561,95 @@ h3{font-size:clamp(17px,2.4vw,19px);font-weight:700;letter-spacing:-.025em;line-
   .js .reveal{opacity:1;transform:none;transition:none}
 }
 @media (max-width:899px){.hide-sm{display:none!important}}
+
+/* =========================================================
+   2026-12-10 개편 — 킬러 오퍼 · 시안 선택 · 계약/증빙 · 경력
+   ========================================================= */
+
+/* hero offer strip */
+.offer-strip{
+  margin-top:26px;display:grid;gap:5px;
+  border:1px solid rgba(255,80,16,.42);border-radius:16px;padding:16px 18px;
+  background:linear-gradient(120deg,rgba(255,80,16,.16),rgba(255,255,255,.02) 70%);
+}
+.offer-kicker{font-size:10.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-2)}
+.offer-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.offer-main b{font-size:clamp(22px,5.4vw,28px);font-weight:800;letter-spacing:-.045em;line-height:1.15}
+.offer-main span{font-size:11.5px;color:var(--muted)}
+.offer-sub{font-size:12.8px;color:#d4d1cb;line-height:1.55}
+.offer-sub b{color:#fff}
+
+/* offer section */
+.section-offer{background:linear-gradient(180deg,#0a0a0e 0%,#100d0b 100%);border-top:1px solid var(--line-2)}
+.offer-steps{display:grid;gap:14px}
+.offer-steps li{border:1px solid var(--line);border-radius:18px;padding:22px 20px;background:rgba(255,255,255,.025)}
+.offer-steps span{font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--accent-2)}
+.offer-steps h3{margin:10px 0 8px;font-size:15.5px}
+.offer-steps p{font-size:13.5px;color:var(--muted);line-height:1.72}
+.style-pick{
+  margin-top:18px;border:1px solid rgba(233,199,126,.26);border-radius:20px;padding:24px 22px;
+  background:linear-gradient(120deg,rgba(233,199,126,.08),rgba(255,255,255,.015) 65%);
+}
+.style-pick-head h3{font-size:16px}
+.style-pick-head p{font-size:12.8px;color:var(--muted);margin-top:6px;line-height:1.6}
+.style-list{display:grid;gap:10px;margin-top:16px}
+.style-list li{display:grid;gap:2px;padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid var(--line-2)}
+.style-list b{font-size:13.8px;letter-spacing:-.02em}
+.style-list span{font-size:12.3px;color:var(--muted);line-height:1.5}
+.offer-foot{margin-top:26px;display:grid;gap:16px;align-items:center}
+.offer-foot p{color:var(--muted);font-size:13.8px;line-height:1.7}
+.offer-foot b{color:#fff}
+@media (min-width:760px){
+  .offer-steps{grid-template-columns:repeat(3,1fr);gap:16px}
+  .style-list{grid-template-columns:repeat(3,1fr)}
+  .offer-foot{grid-template-columns:1fr auto;gap:24px}
+}
+
+/* plan: what finishes */
+.plan-win{
+  margin:-4px 0 16px;font-size:12px;font-weight:700;color:var(--gold);line-height:1.5;
+  padding-left:14px;position:relative;
+}
+.plan-win::before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* contract / tax invoice */
+.biz{
+  margin-top:14px;border:1px solid rgba(233,199,126,.3);border-radius:var(--radius);padding:24px 22px;
+  background:linear-gradient(120deg,rgba(233,199,126,.07),rgba(255,255,255,.015) 60%);
+}
+.biz-head h3{font-size:14px;letter-spacing:.02em;color:#e9dfc8;margin-bottom:0}
+.biz-head p{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+.biz-table{width:100%;border-collapse:collapse;font-size:13.3px;margin-top:14px}
+.biz-table th{
+  width:86px;text-align:left;font-size:11.3px;color:#87857f;font-weight:700;
+  padding:10px 12px 10px 0;border-bottom:1px solid var(--line-2);vertical-align:top;white-space:nowrap;
+}
+.biz-table td{padding:10px 0;border-bottom:1px solid var(--line-2);color:#d7d4cf;line-height:1.55}
+.biz-table tr:last-child th,.biz-table tr:last-child td{border-bottom:0}
+.biz-table b{color:#fff;font-weight:700}
+.biz-table b.ok{color:#7fd8a3}
+
+/* kmong mapping */
+.channel-note{margin-top:14px;border:1px dashed var(--line);border-radius:var(--radius);padding:20px 22px}
+.channel-note h3{font-size:13.5px;color:#d9d6d1}
+.channel-note p{font-size:12.7px;color:var(--muted);line-height:1.78;margin-top:8px}
+.channel-note a{color:#cfcdc9;text-decoration:underline;text-underline-offset:2px}
+.channel-note b{color:#e7e4df}
+
+/* career band */
+.career{
+  margin-top:44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line-2);
+  padding:30px 0 8px;display:grid;gap:22px;
+}
+.career-head h3{font-size:clamp(18px,2.9vw,24px);letter-spacing:-.032em;line-height:1.35;color:#fff}
+.career-head p{font-size:13.3px;color:var(--muted);margin-top:8px;line-height:1.7}
+.career-list{display:grid;gap:0}
+.career-list li{display:grid;gap:2px;padding:13px 0;border-top:1px solid var(--line-2)}
+.career-list li:first-child{border-top:0;padding-top:0}
+.career-list b{font-size:15px;letter-spacing:-.02em;color:#fff}
+.career-list span{font-size:12.6px;color:var(--muted);line-height:1.55}
+@media (min-width:820px){
+  .career{grid-template-columns:.92fr 1.08fr;gap:48px;align-items:start}
+  .career-list li{padding:11px 0}
+  .career-list li:first-child{padding-top:0}
+}

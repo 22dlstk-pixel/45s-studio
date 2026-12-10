@@ -318,16 +318,18 @@
   var PKG_PRICE = { pilot: 190000, allin: 990000, vip: 1790000, b2b: null };
   var PKG_NAME = { pilot: '파일럿 (첫 달 체험)', allin: '3채널 올인원', vip: 'VIP 풀케어', b2b: 'B2B 솔루션' };
   var ADDON = {
+    upload: { price: 200000, once: false, vip: true, name: '3채널 예약 업로드 + 제목·태그·고정댓글' },
     account: { price: 150000, once: true, name: '인스타·틱톡 계정 신규 세팅' },
-    cmsong: { price: 200000, once: true, name: '채널 전용 CM송 1곡' },
+    cmsong: { price: 200000, once: true, vip: true, name: '채널 전용 CM송 1곡' },
     card: { price: 150000, once: false, name: '블로그·인스타 요약 카드' }
   };
 
   var pkgInputs = Array.prototype.slice.call(document.querySelectorAll('input[name="pkg"]'));
   var addonInputs = Array.prototype.slice.call(document.querySelectorAll('input[name="addon"]'));
-  var cmsongInput = document.querySelector('input[name="addon"][value="cmsong"]');
-  var cmsongLabel = cmsongInput ? cmsongInput.closest('.switch') : null;
-  var cmNote = document.getElementById('cmNote');
+  var vipInputs = addonInputs.filter(function (i) { return ADDON[i.value] && ADDON[i.value].vip; });
+  var ADDON_NOTE = { cmsong: document.getElementById('cmNote'), upload: document.getElementById('upNote') };
+  var NOTE_ON = { cmsong: '+200,000원 · 1회', upload: '+200,000원 · 월' };
+  var NOTE_VIP = { cmsong: 'VIP 1곡 포함 · +0원', upload: 'VIP 포함 · +0원' };
   var qoTotal = document.getElementById('qoTotal');
   var qoVat = document.getElementById('qoVat');
   var qoLines = document.getElementById('qoLines');
@@ -341,17 +343,20 @@
 
   function syncVip() {
     var isVip = currentPkg() === 'vip';
-    if (!cmsongInput) return;
-    if (isVip) {
-      cmsongInput.checked = true;
-      cmsongInput.disabled = true;
-      if (cmsongLabel) cmsongLabel.classList.add('is-off');
-      if (cmNote) cmNote.textContent = 'VIP 1곡 포함 · +0원';
-    } else {
-      if (cmsongInput.disabled) { cmsongInput.disabled = false; cmsongInput.checked = false; }
-      if (cmsongLabel) cmsongLabel.classList.remove('is-off');
-      if (cmNote) cmNote.textContent = '+200,000원 · 1회';
-    }
+    vipInputs.forEach(function (inp) {
+      var label = inp.closest('.switch');
+      var note = ADDON_NOTE[inp.value];
+      if (isVip) {
+        inp.checked = true;
+        inp.disabled = true;
+        if (label) label.classList.add('is-off');
+        if (note) note.textContent = NOTE_VIP[inp.value];
+      } else {
+        if (inp.disabled) { inp.disabled = false; inp.checked = false; }
+        if (label) label.classList.remove('is-off');
+        if (note) note.textContent = NOTE_ON[inp.value];
+      }
+    });
   }
 
   function calc() {
@@ -371,7 +376,7 @@
       if (!inp.checked) return;
       var a = ADDON[inp.value];
       if (!a) return;
-      if (pkg === 'vip' && inp.value === 'cmsong') {
+      if (pkg === 'vip' && a.vip) {
         rows.push({ label: a.name + ' (VIP 포함)', value: '0원' });
         return;
       }
@@ -408,7 +413,7 @@
     var lines = ["[45's 스튜디오 견적 요청]"];
     lines.push('· 패키지: ' + PKG_NAME[pkg] + (PKG_PRICE[pkg] ? ' (' + won(PKG_PRICE[pkg]) + '원 / 월)' : ' (별도 협의)'));
     var picked = addonInputs.filter(function (i) { return i.checked; }).map(function (i) {
-      if (pkg === 'vip' && i.value === 'cmsong') return '채널 전용 CM송 (VIP 포함)';
+      if (pkg === 'vip' && ADDON[i.value].vip) return ADDON[i.value].name + ' (VIP 포함)';
       return ADDON[i.value].name;
     });
     lines.push('· 애드온: ' + (picked.length ? picked.join(', ') : '없음'));
@@ -418,7 +423,7 @@
       addonInputs.forEach(function (i) {
         if (!i.checked) return;
         var a = ADDON[i.value];
-        if (pkg === 'vip' && i.value === 'cmsong') return;
+        if (pkg === 'vip' && a.vip) return;
         if (a.once) once += a.price; else monthly += a.price;
       });
       lines.push('· 예상 금액: 월 ' + won(monthly) + '원 (VAT 별도)' + (once ? ' + 1회성 ' + won(once) + '원' : ''));
