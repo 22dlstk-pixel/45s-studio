@@ -629,7 +629,7 @@ h3{font-size:clamp(17px,2.4vw,19px);font-weight:700;letter-spacing:-.025em;line-
 .biz-table b{color:#fff;font-weight:700}
 .biz-table b.ok{color:#7fd8a3}
 
-/* kmong mapping */
+/* channel note (unused) */
 .channel-note{margin-top:14px;border:1px dashed var(--line);border-radius:var(--radius);padding:20px 22px}
 .channel-note h3{font-size:13.5px;color:#d9d6d1}
 .channel-note p{font-size:12.7px;color:var(--muted);line-height:1.78;margin-top:8px}
@@ -653,3 +653,169 @@ h3{font-size:clamp(17px,2.4vw,19px);font-weight:700;letter-spacing:-.025em;line-
   .career-list li{padding:11px 0}
   .career-list li:first-child{padding-top:0}
 }
+
+/* =========================================================
+   2026-12-24 개편 — 신뢰 · 풀스택 서비스 · 4대 원칙 ·
+   카테고리 포트폴리오 · 정본 단가표 · 견적 계산기
+   ========================================================= */
+
+/* 4개 카드 그리드 (신뢰 · 서비스) */
+.grid-4{display:grid;gap:14px}
+.grid-2{display:grid;gap:14px}
+@media (min-width:760px){
+  .grid-4{grid-template-columns:repeat(2,1fr);gap:16px}
+  .grid-2{grid-template-columns:repeat(2,1fr);gap:16px}
+}
+@media (min-width:1040px){
+  .grid-4{grid-template-columns:repeat(4,1fr);gap:16px}
+}
+
+/* 신뢰 밴드 */
+.trust-sec{background:linear-gradient(180deg,#0a0a0e 0%,#0e0c0b 100%);border-top:1px solid var(--line-2)}
+.trust-strip{
+  margin-top:28px;border:1px solid rgba(233,199,126,.28);border-radius:var(--radius);
+  padding:20px 22px;display:grid;gap:6px;
+  background:linear-gradient(120deg,rgba(233,199,126,.08),rgba(255,255,255,.015) 60%);
+}
+.trust-strip b{font-size:13.5px;letter-spacing:.02em;color:#ecd9b5}
+.trust-strip span{font-size:12.8px;color:var(--muted);line-height:1.65}
+.trust-strip strong{color:#fff;font-weight:700}
+
+/* 풀스택 서비스 */
+.service-grid{display:grid;gap:14px}
+.service{
+  position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  display:flex;flex-direction:column;gap:8px;
+}
+.service-tag{font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--accent-2);text-transform:uppercase}
+.service h3{font-size:17px;line-height:1.4;letter-spacing:-.03em}
+.service p{font-size:13.8px;color:var(--muted);line-height:1.72}
+.service ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.service ul li{
+  font-size:11.5px;color:#d9d6d1;border:1px solid var(--line);border-radius:999px;
+  padding:4px 10px;background:rgba(255,255,255,.02);
+}
+.service.is-key{border-color:rgba(255,80,16,.42);background:linear-gradient(180deg,rgba(255,80,16,.12),rgba(255,255,255,.015) 70%)}
+@media (min-width:760px){.service-grid{grid-template-columns:repeat(2,1fr);gap:16px}}
+@media (min-width:1080px){.service-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* 45's 4대 원칙 */
+.principles{display:grid;gap:14px;counter-reset:pr}
+.principle{
+  position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px 24px;
+  background:rgba(255,255,255,.025);
+}
+.principle .p-num{
+  display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 8px;
+  border-radius:10px;background:rgba(255,80,16,.14);border:1px solid rgba(255,80,16,.35);
+  font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--accent-2);
+}
+.principle h3{margin:14px 0 8px;font-size:17.5px;line-height:1.4}
+.principle p{font-size:13.8px;color:var(--muted);line-height:1.75}
+.quality-strip{
+  margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;
+  display:grid;gap:4px;background:rgba(255,255,255,.02);
+}
+.quality-strip b{font-size:13px;letter-spacing:.02em;color:#e9dfc8}
+.quality-strip span{font-size:12.8px;color:var(--muted);line-height:1.65}
+@media (min-width:760px){.principles{grid-template-columns:repeat(2,1fr);gap:16px}}
+
+/* 포트폴리오 — 카테고리 필터 · 와이드 카드 · CTA 타일 */
+.filters{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.sample-shot.wide img{aspect-ratio:16/9;object-position:center}
+.sample-cta{
+  background:#0c0c0e;color:#fff;border-radius:var(--radius);padding:30px 24px;
+  display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative;overflow:hidden;
+}
+.sample-cta::after{content:"";position:absolute;inset:auto -20% -50% auto;width:70%;height:120%;background:radial-gradient(circle,rgba(255,80,16,.28),transparent 65%)}
+.sample-cta p{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--accent-2);text-transform:uppercase}
+.sample-cta h3{font-size:19px;line-height:1.4;letter-spacing:-.03em;color:#fff}
+.sample-cta span{font-size:13px;color:#b9b6b0;line-height:1.65}
+.sample-cta .btn{align-self:flex-start;margin-top:6px;position:relative;z-index:1}
+.sample-cta.is-hide{display:none}
+@media (min-width:640px){
+  .sample.is-wide{grid-column:span 2}
+}
+
+/* 정본 단가표 */
+.price-cards{display:grid;gap:14px}
+.pcard{
+  position:relative;border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:24px 22px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));
+  display:flex;flex-direction:column;
+}
+.pcard.is-hero{border-color:rgba(255,80,16,.5);background:linear-gradient(180deg,rgba(255,80,16,.16),rgba(255,255,255,.02) 65%);box-shadow:0 30px 70px -50px rgba(255,80,16,.9)}
+.pcard h3{font-size:16px;letter-spacing:-.02em}
+.pcard .p-sub{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}
+.pcard .p-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin-top:14px}
+.pcard .p-price b{font-size:clamp(27px,6vw,33px);font-weight:800;letter-spacing:-.045em;line-height:1.05}
+.pcard .p-price span{font-size:12px;color:var(--muted)}
+.pcard .p-was{font-size:11.5px;color:#8d8b85;margin-top:5px;line-height:1.5}
+.pcard ul{display:grid;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line-2)}
+.pcard ul li{font-size:13.3px;color:#d7d4cf;padding-left:16px;position:relative;line-height:1.55}
+.pcard ul li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:2px;background:var(--accent);opacity:.85}
+.pcard .btn{margin-top:18px}
+@media (min-width:700px){.price-cards{grid-template-columns:repeat(2,1fr);gap:16px}}
+@media (min-width:1040px){.price-cards{grid-template-columns:repeat(4,1fr);gap:14px}}
+
+.price-tables{display:grid;gap:16px;margin-top:28px}
+.ptable{border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;background:rgba(255,255,255,.018)}
+.ptable-head{display:grid;gap:5px;margin-bottom:14px}
+.ptable-head h3{font-size:16px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ptable-head h3 i{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--accent-2);border:1px solid rgba(255,80,16,.4);border-radius:999px;padding:3px 8px}
+.ptable-head p{font-size:12.5px;color:var(--muted);line-height:1.65}
+.ptable-head h3 .sub{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:0}
+
+.rtable{width:100%;border-collapse:collapse;font-size:13.2px}
+.rtable caption{caption-side:top;text-align:left;font-size:11.5px;color:#8d8b85;padding-bottom:8px;line-height:1.55}
+.rtable th{
+  text-align:left;font-size:11px;letter-spacing:.05em;color:#8d8b85;font-weight:700;
+  padding:9px 10px 9px 0;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+.rtable td{padding:11px 10px 11px 0;border-bottom:1px solid var(--line-2);color:#d7d4cf;line-height:1.5;vertical-align:top}
+.rtable tr:last-child td{border-bottom:0}
+.rtable td b{color:#fff;font-weight:700}
+.rtable td.num,.rtable th.num{text-align:right;padding-right:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rtable th.num{padding-right:0}
+.rtable .sub{display:block;font-size:11.5px;color:#8d8b85}
+.rtable .hi{color:var(--gold);font-weight:700}
+.ptable ul.notes{display:grid;gap:6px;margin-top:14px}
+.ptable ul.notes li{font-size:12.5px;color:var(--muted);line-height:1.65;padding-left:14px;position:relative}
+.ptable ul.notes li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.8}
+@media (min-width:900px){.price-tables{grid-template-columns:repeat(2,1fr);gap:18px}.ptable.is-full{grid-column:1/-1}}
+@media (max-width:640px){
+  .rtable thead{display:none}
+  .rtable,.rtable tbody,.rtable tr,.rtable td{display:block;width:100%}
+  .rtable tr{border:1px solid var(--line-2);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:rgba(255,255,255,.02)}
+  .rtable tr:last-child{margin-bottom:0}
+  .rtable td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}
+  .rtable td::before{content:attr(data-label);flex:0 0 auto;font-size:11px;color:#8d8b85;font-weight:700;text-align:left;padding-top:2px}
+  .rtable td:first-child{display:block;text-align:left;font-weight:700;color:#fff;font-size:14px;padding-bottom:6px}
+  .rtable td:first-child::before{display:none}
+  .rtable td.num{padding-right:0}
+  .rtable .sub{text-align:right}
+}
+
+/* 애드온 리스트 */
+.addon-list{display:grid;gap:10px}
+.addon-item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:4px;background:rgba(255,255,255,.02)}
+.addon-item b{font-size:14px;letter-spacing:-.02em;line-height:1.45}
+.addon-item span{font-size:12.5px;color:var(--muted);line-height:1.6}
+.addon-item em{font-style:normal;font-size:13.3px;font-weight:800;color:var(--gold);letter-spacing:-.02em}
+@media (min-width:760px){.addon-list{grid-template-columns:repeat(2,1fr);gap:12px}}
+
+/* 견적 계산기 상품 선택 */
+.q-select{
+  width:100%;appearance:none;-webkit-appearance:none;
+  background:rgba(255,255,255,.04) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ff7a3c' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 16px center;
+  border:1px solid var(--line);border-radius:12px;color:var(--txt);
+  padding:13px 42px 13px 14px;font:inherit;font-size:14px;font-weight:600;letter-spacing:-.01em;cursor:pointer;
+}
+.q-select option,.q-select optgroup{background:#14151b;color:#e9e7e3}
+.q-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.q-select-sm{margin-top:10px}
+.q-first{margin-top:12px}
+.q-first.is-off{opacity:.45}
+.addon-hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
+
